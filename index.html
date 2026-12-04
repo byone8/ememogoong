@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>MemoGoong</title>
+<title>eMemoGoong</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='3' width='24' height='26' rx='6' fill='%232f8a5f'/%3E%3Cpath d='M10 11h12M10 16h12M10 21h8' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
@@ -157,7 +157,7 @@ button, input, textarea { font: inherit; color: inherit; }
 <section class="gate" id="setup" hidden>
   <div class="gate-card">
     <div class="gate-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 7h12M6 12h12M6 17h8"/></svg></div>
-    <h1>MemoGoong 처음 설정</h1>
+    <h1>eMemoGoong 처음 설정</h1>
     <p>한 번만 하면 돼요. 이후엔 비번만 넣으면 어디서든 열려요.</p>
     <form id="setupForm">
       <input class="input" id="sToken" type="password" placeholder="GitHub 토큰 (github_pat_…)" autocomplete="off" required>
@@ -174,7 +174,7 @@ button, input, textarea { font: inherit; color: inherit; }
 <section class="gate" id="lock" hidden>
   <div class="gate-card">
     <div class="gate-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-    <h1>MemoGoong</h1>
+    <h1>eMemoGoong</h1>
     <p>비번을 넣어 주세요.</p>
     <form id="lockForm">
       <input class="input" id="lPw" type="password" placeholder="비번" autocomplete="current-password" autofocus required>
@@ -245,14 +245,14 @@ button, input, textarea { font: inherit; color: inherit; }
 'use strict';
 // ===== 설정 =====
 const OWNER = 'byone8';
-const SITE_REPO = 'memogoong';       // 이 사이트 (공개 · GitHub Pages) — 암호화된 열쇠 vault.json
-const DATA_REPO = 'memogoong-data';  // 메모 보관함 (비공개) — 암호화된 notes.json
+const SITE_REPO = 'ememogoong';       // 이 사이트 (공개 · GitHub Pages) — 암호화된 열쇠 vault.json
+const DATA_REPO = 'ememogoong-data';  // 메모 보관함 (비공개) — 암호화된 notes.json
 const DATA_PATH = 'notes.json';
 const VAULT_PATH = 'vault.json';
 const ITER = 310000;            // 비번 → 열쇠 (PBKDF2) 반복 횟수 (높을수록 비번 맞추기 어려움)
 const SAVE_DELAY = 1500;        // 쓰다가 멈추면 1.5초 뒤 자동 저장
 const TRASH_DAYS = 30;          // 휴지통 보관 기간
-const KEY_STORE = 'memogoong.key.v1';
+const KEY_STORE = 'ememogoong.key.v1';
 const API = 'https://api.github.com';
 
 const $ = (id) => document.getElementById(id);
@@ -369,7 +369,7 @@ async function save() {
     let attempt = 0;
     for (;;) {
       try {
-        const r = await putFile(DATA_REPO, DATA_PATH, JSON.stringify(box), dataSha, 'memogoong');
+        const r = await putFile(DATA_REPO, DATA_PATH, JSON.stringify(box), dataSha, 'ememogoong');
         dataSha = r.content.sha;
         break;
       } catch (e) {
@@ -617,7 +617,7 @@ $('setupForm').addEventListener('submit', async (e) => {
     toast('설정 끝! 이제 어디서든 비번으로 열려요.');
   } catch (e2) {
     token = null;
-    err(e2.status === 401 ? '토큰이 맞지 않아요.' : e2.status === 404 ? '토큰으로 memogoong-data 보관함을 열 수 없어요. 토큰의 저장소 권한을 확인해 주세요.' : e2.status === 403 ? '토큰에 쓰기 권한(Contents: Read and write)이 없어요.' : '설정하지 못했어요. 다시 시도해 주세요.');
+    err(e2.status === 401 ? '토큰이 맞지 않아요.' : e2.status === 404 ? '토큰으로 ememogoong-data 보관함을 열 수 없어요. 토큰의 저장소 권한을 확인해 주세요.' : e2.status === 403 ? '토큰에 쓰기 권한(Contents: Read and write)이 없어요.' : '설정하지 못했어요. 다시 시도해 주세요.');
   }
 });
 
