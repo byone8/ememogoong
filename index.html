@@ -9,7 +9,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2f8a5f">
+<meta name="theme-color" content="#f0f0ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
 /* PetGoong 디자인 (초록 · 둥근 알약 · 프리텐다드) */
@@ -17,15 +18,15 @@
   --bg: #f5f5f4; --surface: #ffffff; --surface-2: #f0f0ef; --hover: #ececeb;
   --border: #e3e3e1; --border-strong: #d0d0ce;
   --text: #1f1f1f; --text-2: #5f5f5f; --text-3: #9a9a98;
-  --accent: #2f8a5f; --accent-hover: #287a53; --accent-soft: #e6f3ec; --accent-text: #23704c;
+  --accent: #4f6b5e; --accent-hover: #465f53; --accent-soft: #e8edea; --accent-text: #456154; --on-accent: #dfe4e1;
   --danger: #c8473d; --shadow: 0 6px 24px rgba(0, 0, 0, .08);
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #121212; --surface: #1b1b1b; --surface-2: #222; --hover: #2a2a2a;
     --border: #2e2e2e; --border-strong: #3b3b3b;
-    --text: #ededed; --text-2: #b3b3b3; --text-3: #7c7c7c;
-    --accent: #2f8a5f; --accent-hover: #37a06e; --accent-soft: #1d3428; --accent-text: #7fd0a6;
+    --text: #c9cbca; --text-2: #a3a5a4; --text-3: #7c7e7d;
+    --accent: #3d5349; --accent-hover: #475f54; --accent-soft: #242c28; --accent-text: #9db3a8; --on-accent: #c6cdc9;
     --shadow: 0 6px 24px rgba(0, 0, 0, .4);
   }
 }
@@ -43,7 +44,7 @@ button, input, textarea { font: inherit; color: inherit; }
   background: var(--surface); cursor: pointer; white-space: nowrap;
 }
 .btn:hover { border-color: var(--border-strong); background: var(--hover); }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
 .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .btn-ghost { border-color: transparent; background: none; color: var(--text-2); }
 .btn-ghost:hover { background: var(--hover); color: var(--text); border-color: transparent; }
@@ -62,7 +63,7 @@ button, input, textarea { font: inherit; color: inherit; }
   width: 100%; max-width: 380px; padding: 28px 24px; border: 1px solid var(--border);
   border-radius: 18px; background: var(--surface); box-shadow: var(--shadow);
 }
-.gate-logo { width: 44px; height: 44px; border-radius: 13px; background: var(--accent); display: grid; place-items: center; margin-bottom: 14px; }
+.gate-logo { width: 44px; height: 44px; border-radius: 13px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; margin-bottom: 14px; }
 .gate h1 { margin: 0 0 4px; font-size: 20px; }
 .gate p { margin: 0 0 18px; color: var(--text-2); font-size: 13px; }
 .gate form { display: grid; gap: 10px; }
@@ -135,7 +136,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .more:hover { background: var(--border); color: var(--text); }
 @media (hover: none) { .more { opacity: 1; } }
 .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; }
-.tick { flex: none; width: 17px; height: 17px; border: 1.5px solid var(--border-strong); border-radius: 5px; display: grid; place-items: center; font-size: 11px; color: #fff; }
+.tick { flex: none; width: 17px; height: 17px; border: 1.5px solid var(--border-strong); border-radius: 5px; display: grid; place-items: center; font-size: 11px; color: var(--on-accent); }
 .tick.on { background: var(--accent); border-color: var(--accent); }
 .rename { width: 100%; height: 40px; margin: 2px 0; }
 .pickbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 14px; border-top: 1px solid var(--border); background: var(--accent-soft); }
@@ -147,6 +148,79 @@ button, input, textarea { font: inherit; color: inherit; }
 .menu .colors { display: flex; gap: 7px; padding: 8px 12px; }
 .menu .colors button { width: 20px; height: 20px; padding: 0; border: 2px solid transparent; border-radius: 50%; cursor: pointer; font-size: 11px; line-height: 1; }
 .menu .colors button.on { border-color: var(--text); }
+
+/* ---------- 카드 보기 ---------- */
+.app.cards { grid-template-columns: minmax(0, 1fr); }
+.app.cards .side { border-right: 0; background: var(--bg); min-width: 0; }
+.list.cards { display: flex; align-items: flex-start; gap: 14px; padding: 16px; }
+.list.cards .empty { flex: 1; }
+.col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.card { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); overflow: hidden; cursor: pointer; }
+.card:hover { border-color: var(--border-strong); }
+.card.on, .card.picked { border-color: var(--accent-text); }
+.card .item, .card .item:hover, .card .item.on { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+.card .item:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
+.cover { width: 100%; max-height: 260px; background: var(--surface-2); overflow: hidden; }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card .item-title { padding: 13px 14px 0; font-size: 15px; font-weight: 700; }
+.card .item.on .item-title { color: inherit; }
+.card .item-title span { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-word; }
+.card-body { margin: 6px 14px 0; color: var(--text-2); font-size: 13.5px; line-height: 1.6; white-space: pre-line; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; padding: 10px 14px 0; }
+.tags button { padding: 2px 8px; border: 0; border-radius: 6px; background: var(--hover); color: var(--text-2); font-size: 12px; cursor: pointer; }
+.tags button:hover { color: var(--text); }
+.card-foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px 12px; font-size: 12px; color: var(--text-3); }
+.card-foot .when { flex: 1; }
+.card-foot .tick { padding: 0; background: none; cursor: pointer; }
+.card-foot .tick.on { background: var(--accent); }
+.card .more { top: 8px; right: 8px; transform: none; background: var(--surface); border: 1px solid var(--border); }
+@media (min-width: 761px) {
+  .app.cards:not(.editing) .main { display: none; }
+  .app.cards.editing::before { content: ''; position: fixed; inset: 0; z-index: 14; background: rgba(0, 0, 0, .5); }
+  .app.cards.editing .main {
+    position: fixed; z-index: 15; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: min(900px, calc(100vw - 48px)); height: min(820px, calc(100vh - 48px));
+    border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .app.cards .back { display: inline-flex; }
+}
+@media (min-width: 1000px) {
+  .app.cards .side { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-rows: auto minmax(0, 1fr) auto; align-items: center; }
+  .app.cards .side-head { display: contents; }
+  .app.cards .side-head h1 { grid-area: 1 / 1; padding: 14px 8px 14px 18px; }
+  .app.cards .side-head .btn { grid-area: 1 / 4; margin-right: 18px; }
+  .app.cards .side-tools { grid-area: 1 / 2; display: flex; padding: 14px 8px; }
+  .app.cards .side-tools .search { flex: 1; min-width: 0; }
+  .app.cards .side-row select { width: 130px; }
+  .app.cards .side-foot { grid-area: 1 / 3; border: 0; padding: 14px 8px; }
+  .app.cards .side-foot .gap { display: none; }
+  .app.cards .list { grid-area: 2 / 1 / 3 / -1; align-self: stretch; border-top: 1px solid var(--border); }
+  .app.cards .pickbar { grid-area: 3 / 1 / 4 / -1; padding: 10px 18px; }
+}
+
+/* ---------- 사진 보관함 ---------- */
+.modal.wide { max-width: 1000px; height: min(780px, 100%); max-height: 100%; grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.use { display: grid; gap: 8px; padding: 12px 18px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-2); }
+.use-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.use-row .grow { flex: 1; }
+.use select { height: 30px; padding: 0 6px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--text-2); font: inherit; font-size: 12.5px; }
+.meter { height: 8px; border-radius: 99px; background: var(--hover); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 99px; background: var(--accent-text); }
+.meter.warn i { background: #b98a3c; }
+.meter.full i { background: var(--danger); }
+.use small { color: var(--text-3); line-height: 1.5; }
+.shots { overflow-y: auto; padding: 14px 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; align-content: start; }
+.shots .empty { grid-column: 1 / -1; }
+.shots .shot { aspect-ratio: auto; }
+.shots .shot.on { border-color: var(--accent-text); box-shadow: 0 0 0 2px var(--accent-text); }
+.shots .shot .pic { aspect-ratio: 1; height: auto; cursor: pointer; }
+.shots .cap { padding: 6px 8px; font-size: 11.5px; color: var(--text-3); }
+.shots .cap b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); font-weight: 600; }
+.shots .tick { position: absolute; left: 8px; top: 8px; background: rgba(0, 0, 0, .45); border-color: rgba(255, 255, 255, .6); pointer-events: none; }
+.shots .tick.on { background: var(--accent); }
+.shot .zoom { position: absolute; top: 6px; right: 6px; height: 26px; padding: 0 9px; border: 0; border-radius: 99px; background: rgba(0, 0, 0, .6); color: #ddd; font-size: 11.5px; cursor: pointer; }
+.gal-head { display: flex; align-items: center; justify-content: space-between; flex: none; font-size: 12.5px; color: var(--text-3); }
+.modal.wide .modal-foot { flex-wrap: wrap; align-items: center; }
 
 /* ---------- 사진 ---------- */
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; flex: none; max-height: 45%; overflow-y: auto; padding: 2px; }
@@ -185,12 +259,12 @@ button, input, textarea { font: inherit; color: inherit; }
 
 .toast {
   position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 8px); padding: 10px 16px; border-radius: 12px;
-  background: var(--accent); color: #fff; font-size: 13px; opacity: 0; pointer-events: none; transition: .2s; z-index: 30;
+  background: var(--accent); color: var(--on-accent); font-size: 13px; opacity: 0; pointer-events: none; transition: .2s; z-index: 30;
   box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .toast.act.show { pointer-events: auto; }
-.toast button { margin-left: 12px; padding: 0; border: 0; background: none; color: #fff; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.toast button { margin-left: 12px; padding: 0; border: 0; background: none; color: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 
 /* ---------- 폰 ---------- */
 @media (max-width: 760px) {
@@ -211,7 +285,7 @@ button, input, textarea { font: inherit; color: inherit; }
 <!-- 처음 설정 (보관함 열쇠 · 비번 정하기) -->
 <section class="gate" id="setup" hidden>
   <div class="gate-card">
-    <div class="gate-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 7h12M6 12h12M6 17h8"/></svg></div>
+    <div class="gate-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 7h12M6 12h12M6 17h8"/></svg></div>
     <h1>eMemoGoong 처음 설정</h1>
     <p>한 번만 하면 돼요. 이후엔 비번만 넣으면 어디서든 열려요.</p>
     <form id="setupForm">
@@ -228,7 +302,7 @@ button, input, textarea { font: inherit; color: inherit; }
 <!-- 잠금 -->
 <section class="gate" id="lock" hidden>
   <div class="gate-card">
-    <div class="gate-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <div class="gate-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
     <h1>eMemoGoong</h1>
     <p>비번을 넣어 주세요.</p>
     <form id="lockForm">
@@ -254,6 +328,7 @@ button, input, textarea { font: inherit; color: inherit; }
           <option value="created">최근 만든 순</option>
           <option value="title">제목 순</option>
         </select>
+        <button class="btn" id="layoutBtn"></button>
         <button class="btn" id="pickBtn" title="여러 개 골라서 한 번에 처리">선택</button>
         <button class="btn btn-danger" id="emptyBtn" hidden>비우기</button>
       </div>
@@ -268,8 +343,9 @@ button, input, textarea { font: inherit; color: inherit; }
     </div>
     <div class="side-foot">
       <button class="btn btn-ghost" id="trashBtn">🗑 휴지통</button>
-      <span style="flex:1"></span>
-      <button class="btn btn-ghost" id="refreshBtn" title="다른 기기에서 쓴 메모 불러오기">↻ 새로고침</button>
+      <button class="btn btn-ghost" id="photosBtn" title="사진 모아 보기 · 정리 · 용량">🖼 사진 정리</button>
+      <span class="gap" style="flex:1"></span>
+      <button class="btn btn-ghost" id="refreshBtn" title="새로고침 (다른 기기에서 쓴 메모 불러오기)" aria-label="새로고침">↻</button>
       <button class="btn btn-ghost" id="lockBtn" title="잠그고 이 기기 기억 지우기">잠금</button>
     </div>
   </aside>
@@ -294,6 +370,7 @@ button, input, textarea { font: inherit; color: inherit; }
       <input class="title" id="title" placeholder="제목" maxlength="120">
       <div class="meta" id="meta"></div>
       <textarea class="body" id="body" placeholder="내용을 적어 보세요"></textarea>
+      <div class="gal-head" id="galHead" hidden><span id="galCount"></span><button class="pill" id="galPick">골라서 삭제</button></div>
       <div class="gallery" id="gallery" hidden></div>
     </div>
     <div class="placeholder" id="placeholder">왼쪽에서 메모를 고르거나<br>＋ 새 메모를 눌러 주세요.</div>
@@ -311,6 +388,31 @@ button, input, textarea { font: inherit; color: inherit; }
     <div class="modal-foot">
       <span class="status" id="histStatus" style="margin-right:auto"></span>
       <button class="btn btn-primary" id="verRestore" disabled>이 내용으로 되돌리기</button>
+    </div>
+  </div>
+</div>
+<!-- 사진 보관함 -->
+<div class="modal-bg" id="photosModal" hidden>
+  <div class="modal wide">
+    <div class="modal-head"><h2>사진 정리</h2><button class="btn btn-ghost" id="photosClose">닫기</button></div>
+    <div class="use">
+      <div class="use-row"><b id="useText"></b><span class="grow"></span><label>한도 <select id="limitSel"><option value="100">100MB</option><option value="300">300MB</option><option value="500">500MB</option><option value="700">700MB</option></select></label></div>
+      <div class="meter" id="meter"><i></i></div>
+      <small id="useNote"></small>
+      <div class="use-row">
+        <button class="pill" data-tab="all">전체</button>
+        <button class="pill" data-tab="unused">안 쓰는 사진</button>
+        <button class="pill" data-tab="note">이 메모</button>
+        <span class="grow"></span>
+        <select id="photoSort" aria-label="사진 정렬"><option value="new">최근 순</option><option value="big">용량 큰 순</option></select>
+      </div>
+    </div>
+    <div class="shots" id="shots"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="squashBtn" title="히스토리를 비워서 용량 줄이기">글 히스토리 비우기</button>
+      <span class="status" id="photoCount" style="margin-left:auto"></span>
+      <button class="btn" id="photoAll">전체 선택</button>
+      <button class="btn btn-danger" id="photoDel" disabled>선택 삭제</button>
     </div>
   </div>
 </div>
@@ -341,6 +443,11 @@ const SAVE_DELAY = 1500;        // 쓰다가 멈추면 1.5초 뒤 자동 저장
 const TRASH_DAYS = 30;          // 휴지통 보관 기간
 const KEY_STORE = 'ememogoong.key.v1';
 const SORT_STORE = 'ememogoong.sort';
+const LAYOUT_STORE = 'ememogoong.layout';
+const IMG_CACHE = 'ememogoong-img';  // 받은 사진 (암호화된 그대로) 을 기기에 보관 → 다시 안 받게
+const IMG_BRANCH = 'images';         // 사진 전용 브랜치: 항상 기록 없이 지금 있는 사진만 → 지우면 용량이 돌아옴
+const WARN_AT = 0.8;                 // 한도의 80% 부터 알림
+const REPO_WARN_MB = 900;            // 보관함 전체 (GitHub 권장 1GB)
 const IMG_DIR = 'img';          // 사진: 한 장씩 따로 암호화해서 보관함의 img/ 에
 const IMG_MAX = 1920;           // 사진 긴 쪽 최대 픽셀 (넘으면 줄여서 저장)
 const GIF_MAX = 8 * 1024 * 1024; // 움직이는 GIF 는 원본 그대로 (8MB 까지)
@@ -413,6 +520,7 @@ async function loadVault() {
 // ===== 상태 =====
 let key = null, vault = null;
 let notes = [], dataSha = null;
+let conf = { limit: 500, at: 0 }; // 사진 한도 (MB) · 기기끼리 같이 씀
 let gone = {};            // 완전히 지운 메모 { id: 지운 때 }
 let current = null;       // 고른 메모 id
 let view = 'notes';       // 'notes' | 'trash'
@@ -429,6 +537,15 @@ const fmt = (t) => {
   return d.getFullYear() === n.getFullYear() ? `${d.getMonth() + 1}월 ${d.getDate()}일 ${hm}` : `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`;
 };
 const imagesOf = (n) => (Array.isArray(n.images) ? n.images : []);
+const ago = (t) => {
+  const m = Math.floor((now() - t) / 6e4);
+  if (m < 1) return '방금';
+  if (m < 60) return `${m}분 전`;
+  if (m < 1440) return `${Math.floor(m / 60)}시간 전`;
+  if (m < 10080) return `${Math.floor(m / 1440)}일 전`;
+  return new Date(t).toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
+};
+const tagsOf = (n) => [...new Set([...n.body.matchAll(/(?:^|\s)#([\p{L}\p{N}_]{1,20})/gu)].map((m) => m[1]))].slice(0, 5);
 const titleOf = (n) => n.title.trim() || n.body.trim().split('\n')[0].slice(0, 40) || (imagesOf(n).length ? '사진 메모' : '새 메모');
 const previewOf = (n) => (n.title.trim() ? n.body : n.body.split('\n').slice(1).join(' ')).replace(/\s+/g, ' ').trim().slice(0, 80);
 
@@ -450,6 +567,7 @@ async function loadNotes() {
     const f = await getFile(DATA_REPO, DATA_PATH);
     dataSha = f.sha;
     const data = JSON.parse(await open(key, JSON.parse(f.text)));
+    if (data.conf && data.conf.at > conf.at) conf = data.conf;
     for (const [id, t] of Object.entries(data.gone || {})) gone[id] = Math.max(gone[id] || 0, t);
     return (Array.isArray(data.notes) ? data.notes : []).filter((n) => !gone[n.id]);
   } catch (e) {
@@ -477,7 +595,7 @@ async function save() {
   setStatus('저장 중…');
   try {
     purgeOld();
-    const box = await seal(key, JSON.stringify({ v: 1, notes, gone }));
+    const box = await seal(key, JSON.stringify({ v: 1, notes, gone, conf }));
     let attempt = 0;
     for (;;) {
       try {
@@ -489,7 +607,7 @@ async function save() {
         if ((e.status === 409 || e.status === 422) && attempt++ < 3) {
           const theirs = await loadNotes();
           notes = merge(theirs, notes);
-          const box2 = await seal(key, JSON.stringify({ v: 1, notes, gone }));
+          const box2 = await seal(key, JSON.stringify({ v: 1, notes, gone, conf }));
           Object.assign(box, box2);
           continue;
         }
@@ -538,12 +656,30 @@ function visibleNotes() {
     .filter((n) => !q || (n.title + '\n' + n.body).toLowerCase().includes(q))
     .sort((a, b) => (inTrash ? b.deletedAt - a.deletedAt : (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || SORTS[sortBy](a, b)));
 }
+let layout = 'cards';
+try { if (localStorage.getItem(LAYOUT_STORE) === 'list') layout = 'list'; } catch {}
+function applyLayout() {
+  const on = layout === 'cards';
+  $('app').classList.toggle('cards', on); $('list').classList.toggle('cards', on);
+  $('layoutBtn').textContent = on ? '☰ 목록' : '▦ 카드';
+  $('layoutBtn').title = on ? '목록 + 오른쪽 내용으로 보기' : '카드로 보기';
+  $('backBtn').textContent = on ? '✕ 닫기' : '← 목록';
+}
+$('layoutBtn').addEventListener('click', () => {
+  layout = layout === 'cards' ? 'list' : 'cards';
+  try { localStorage.setItem(LAYOUT_STORE, layout); } catch {}
+  applyLayout(); renderList();
+});
+let shownCols = 0;
+const colCount = () => Math.max(2, Math.floor(($('list').clientWidth - 18) / 270));
+new ResizeObserver(() => { if (layout === 'cards' && !$('app').hidden && $('list').clientWidth && colCount() !== shownCols) renderList(); }).observe($('list'));
+
 function renderList() {
   if (renaming) return; // 제목 고치는 중에는 입력칸을 건드리지 않음
   const q = $('search').value.trim();
-  const inTrash = view === 'trash';
+  const inTrash = view === 'trash', cards = layout === 'cards';
   const list = visibleNotes();
-  const el = $('list');
+  const el = $('list'), top = el.scrollTop;
   el.replaceChildren();
   $('sideTitle').textContent = inTrash ? '휴지통' : '메모';
   $('trashBtn').textContent = inTrash ? '← 메모로' : '🗑 휴지통';
@@ -561,45 +697,80 @@ function renderList() {
     el.append(e);
     return;
   }
-  let pinnedHead = false, restHead = false;
-  for (const n of list) {
-    if (!inTrash && n.pinned && !pinnedHead) { el.append(groupTitle('📌 고정')); pinnedHead = true; }
-    if (!inTrash && !n.pinned && pinnedHead && !restHead) { el.append(groupTitle('메모')); restHead = true; }
-    const row = document.createElement('div');
-    row.className = 'row' + (n.id === current ? ' on' : '');
-    row.dataset.id = n.id;
-    const b = document.createElement('button');
-    b.className = 'item' + (n.id === current ? ' on' : '');
-    const t = document.createElement('div'); t.className = 'item-title';
-    if (picking) {
-      const k = document.createElement('i'); k.className = 'tick' + (picks.has(n.id) ? ' on' : ''); k.textContent = picks.has(n.id) ? '✓' : '';
-      b.setAttribute('aria-pressed', String(picks.has(n.id)));
-      t.append(k);
+  if (cards) {
+    shownCols = colCount();
+    const cols = Array.from({ length: shownCols }, () => { const c = document.createElement('div'); c.className = 'col'; el.append(c); return c; });
+    // 가장 짧은 줄에 차례로 (사진 비율을 미리 알아서 사진을 받기 전에도 자리가 맞음)
+    for (const n of list) cols.reduce((a, b) => (b.offsetHeight < a.offsetHeight ? b : a)).append(noteRow(n, inTrash, true));
+  } else {
+    let pinnedHead = false, restHead = false;
+    for (const n of list) {
+      if (!inTrash && n.pinned && !pinnedHead) { el.append(groupTitle('📌 고정')); pinnedHead = true; }
+      if (!inTrash && !n.pinned && pinnedHead && !restHead) { el.append(groupTitle('메모')); restHead = true; }
+      el.append(noteRow(n, inTrash, false));
     }
-    if (COLORS.includes(n.color)) { const c = document.createElement('i'); c.className = 'dot'; c.style.background = n.color; t.append(c); }
-    const ts = document.createElement('span'); ts.textContent = titleOf(n); t.append(ts);
-    const s = document.createElement('div'); s.className = 'item-sub';
-    const d = document.createElement('span'); d.textContent = fmt(inTrash ? n.deletedAt : sortBy === 'created' ? n.createdAt : n.updatedAt);
-    s.append(d);
-    if (imagesOf(n).length) { const i = document.createElement('span'); i.textContent = `🖼 ${imagesOf(n).length}`; s.append(i); }
-    const p = document.createElement('span'); p.className = 'pv'; p.textContent = previewOf(n);
-    s.append(p);
-    b.append(t, s);
-    b.addEventListener('click', () => {
-      if (!picking) return select(n.id);
-      if (!picks.delete(n.id)) picks.add(n.id);
-      renderList();
-    });
-    row.append(b);
-    if (!picking) {
-      const m = document.createElement('button');
-      m.className = 'more'; m.textContent = '⋯'; m.title = '수정 · 삭제 · 더 보기'; m.setAttribute('aria-label', `${titleOf(n)} 메뉴`);
-      m.addEventListener('click', (e) => { e.stopPropagation(); const r = m.getBoundingClientRect(); openMenu(n.id, r.right, r.bottom + 4); });
-      row.append(m);
-      row.addEventListener('contextmenu', (e) => { e.preventDefault(); openMenu(n.id, e.clientX, e.clientY); });
-    }
-    el.append(row);
   }
+  el.scrollTop = top;
+}
+function make(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function noteRow(n, inTrash, card) {
+  const picked = picks.has(n.id), colored = COLORS.includes(n.color);
+  const row = make('div', 'row' + (n.id === current ? ' on' : '') + (card ? ' card' : '') + (picked ? ' picked' : ''));
+  row.dataset.id = n.id;
+  const b = make('button', 'item' + (n.id === current ? ' on' : ''));
+  const t = make('div', 'item-title');
+  const when = inTrash ? n.deletedAt : sortBy === 'created' ? n.createdAt : n.updatedAt;
+  const toggle = () => { if (!picks.delete(n.id)) picks.add(n.id); renderList(); };
+  const press = () => (picking ? toggle() : select(n.id));
+  if (picking) b.setAttribute('aria-pressed', String(picked));
+  if (picking && !card) t.append(make('i', 'tick' + (picked ? ' on' : ''), picked ? '✓' : ''));
+  if (colored && !card) { const c = make('i', 'dot'); c.style.background = n.color; t.append(c); }
+  t.append(make('span', '', titleOf(n)));
+  if (card) {
+    if (colored) row.style.background = `color-mix(in srgb, ${n.color} 20%, var(--surface))`;
+    const img = imagesOf(n)[0];
+    if (img) {
+      const cover = make('div', 'cover'); cover.style.aspectRatio = `${img.w || 4} / ${img.h || 3}`;
+      lazyThumb(cover, img, () => cover.remove());
+      b.append(cover);
+    }
+    b.append(t);
+    const text = (n.title.trim() ? n.body : n.body.trim().split('\n').slice(1).join('\n')).replace(/(^|\s)#[\p{L}\p{N}_]{1,20}/gu, '').trim().slice(0, 300); // 태그는 아래에 따로
+    if (text) b.append(make('div', 'card-body', text));
+    row.append(b);
+    const tags = tagsOf(n);
+    if (tags.length) {
+      const box = make('div', 'tags');
+      for (const g of tags) { const k = make('button', '', `#${g}`); k.title = '이 태그만 보기'; k.addEventListener('click', () => { $('search').value = `#${g}`; renderList(); }); box.append(k); }
+      row.append(box);
+    }
+    const foot = make('div', 'card-foot');
+    const w = make('span', 'when', ago(when)); w.title = fmt(when); foot.append(w);
+    if (imagesOf(n).length > 1) foot.append(make('span', '', `🖼 ${imagesOf(n).length}`));
+    if (n.pinned && !inTrash) foot.append(make('span', '', '📌'));
+    const k = make('button', 'tick' + (picked ? ' on' : ''), picked ? '✓' : '');
+    k.setAttribute('aria-label', `${titleOf(n)} 선택`); k.setAttribute('aria-pressed', String(picked));
+    k.addEventListener('click', () => { picking = true; if (!picks.delete(n.id)) picks.add(n.id); if (!picks.size) picking = false; renderList(); });
+    foot.append(k);
+    row.append(foot);
+    row.addEventListener('click', (e) => { if (!e.target.closest('button')) press(); });
+  } else {
+    const s = make('div', 'item-sub');
+    s.append(make('span', '', fmt(when)));
+    if (imagesOf(n).length) s.append(make('span', '', `🖼 ${imagesOf(n).length}`));
+    s.append(make('span', 'pv', previewOf(n)));
+    b.append(t, s);
+    row.append(b);
+  }
+  b.addEventListener('click', press);
+  if (!picking) {
+    const m = make('button', 'more', '⋯');
+    m.title = '수정 · 삭제 · 더 보기'; m.setAttribute('aria-label', `${titleOf(n)} 메뉴`);
+    m.addEventListener('click', (e) => { e.stopPropagation(); const r = m.getBoundingClientRect(); openMenu(n.id, r.right, r.bottom + 4); });
+    row.append(m);
+    row.addEventListener('contextmenu', (e) => { e.preventDefault(); openMenu(n.id, e.clientX, e.clientY); });
+  }
+  return row;
 }
 
 // ----- 메모 하나 다루기 -----
@@ -651,7 +822,7 @@ function downloadText(n) {
 }
 function startRename(id) {
   const n = byId(id);
-  const row = [...$('list').children].find((x) => x.dataset.id === id);
+  const row = [...$('list').querySelectorAll('.row')].find((x) => x.dataset.id === id);
   if (!n || !row) return;
   renaming = id;
   const input = document.createElement('input');
@@ -692,7 +863,7 @@ function openMenu(id, x, y) {
     add('되살리기', () => restoreNotes([id]));
     add('완전 삭제', () => purgeNotes([id]), true);
   } else {
-    add('✏️ 제목 수정', () => { if ($('app').classList.contains('editing') && matchMedia('(max-width: 760px)').matches) { $('title').focus(); $('title').select(); } else startRename(id); });
+    add('✏️ 제목 수정', () => { if (layout === 'cards' || ($('app').classList.contains('editing') && matchMedia('(max-width: 760px)').matches)) { if (current !== id) select(id); $('title').focus(); $('title').select(); } else startRename(id); });
     add(n.pinned ? '📌 고정 풀기' : '📌 맨 위에 고정', togglePin);
     const colors = document.createElement('div'); colors.className = 'colors';
     for (const c of [null, ...COLORS]) {
@@ -754,24 +925,123 @@ $('sort').addEventListener('change', () => { sortBy = $('sort').value; try { loc
 function groupTitle(t) { const g = document.createElement('div'); g.className = 'group-title'; g.textContent = t; return g; }
 
 // ===== 사진 (한 장 = 암호화된 파일 하나) =====
-const imgPath = (id) => `/repos/${OWNER}/${DATA_REPO}/contents/${IMG_DIR}/${id}.bin`;
+const DATA = `/repos/${OWNER}/${DATA_REPO}`;
+const imgPath = (id) => `${DATA}/contents/${IMG_DIR}/${id}.bin`;
 const imgCache = new Map();  // id → Promise<objectURL>
+const imgType = new Map();   // id → 파일 형식
+const thumbs = new Map();    // id → 작은 그림 objectURL
 let uploads = [];            // 올리는 중이거나 못 올린 사진 { id, noteId, blob, url, meta, failed }
+let files = null;            // 보관함에 있는 사진 id → { size, sha, b } (b: 사진 브랜치에 있음)
+let repoKB = 0;
 
+/** 한꺼번에 많이 받지 않게 */
+let slots = 5; const waiting = [];
+async function limited(fn) {
+  if (slots > 0) slots--; else await new Promise((ok) => waiting.push(ok));
+  try { return await fn(); } finally { const next = waiting.shift(); if (next) next(); else slots++; }
+}
+function sniff(b) { return b[0] === 0x47 ? 'image/gif' : b[0] === 0xff ? 'image/jpeg' : b[0] === 0x89 ? 'image/png' : 'image/webp'; }
+async function fetchSealed(img) {
+  const at = `https://cache.invalid/${img.id}`;
+  let store = null;
+  try { store = await caches.open(IMG_CACHE); const hit = await store.match(at); if (hit) return new Uint8Array(await hit.arrayBuffer()); } catch {}
+  const res = await fetch(`${API}${imgPath(img.id)}${img.b ? `?ref=${IMG_BRANCH}` : ''}`, { headers: { Accept: 'application/vnd.github.raw+json', Authorization: `Bearer ${token}` } });
+  if (!res.ok) { const e = new Error(`GitHub ${res.status}`); e.status = res.status; throw e; }
+  const buf = new Uint8Array(await res.arrayBuffer());
+  try { await store.put(at, new Response(buf)); } catch {}
+  return buf;
+}
 function loadImage(img) {
   if (!imgCache.has(img.id)) {
-    const p = (async () => {
-      const res = await fetch(API + imgPath(img.id), { headers: { Accept: 'application/vnd.github.raw+json', Authorization: `Bearer ${token}` } });
-      if (!res.ok) throw new Error(`GitHub ${res.status}`);
-      const buf = new Uint8Array(await res.arrayBuffer());
-      const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.subarray(0, 12) }, key, buf.subarray(12));
-      return URL.createObjectURL(new Blob([pt], { type: img.type }));
-    })();
+    const p = limited(async () => {
+      const buf = await fetchSealed(img);
+      const pt = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.subarray(0, 12) }, key, buf.subarray(12)));
+      imgType.set(img.id, sniff(pt));
+      return URL.createObjectURL(new Blob([pt], { type: sniff(pt) }));
+    });
     p.catch(() => imgCache.delete(img.id)); // 실패하면 다음에 다시 받게
     imgCache.set(img.id, p);
   }
   return imgCache.get(img.id);
 }
+async function loadThumb(img) {
+  if (thumbs.has(img.id)) return thumbs.get(img.id);
+  const url = await loadImage(img);
+  const im = new Image(); im.src = url; await im.decode();
+  let out = url;
+  const k = 560 / Math.min(im.naturalWidth, im.naturalHeight);
+  if (k < 1) {
+    const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    const blob = await new Promise((ok) => c.toBlob(ok, 'image/webp', 0.8));
+    if (blob) out = URL.createObjectURL(blob);
+  }
+  if (!thumbs.has(img.id)) thumbs.set(img.id, out);
+  return thumbs.get(img.id);
+}
+/** 화면에 보일 때만 받기 */
+const lazy = new WeakMap();
+const seen = new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) { seen.unobserve(e.target); lazy.get(e.target)?.(); } });
+function lazyThumb(box, img, fail) {
+  const put = (url) => { const im = document.createElement('img'); im.src = url; im.alt = '메모 사진'; box.replaceChildren(im); };
+  if (thumbs.has(img.id)) return put(thumbs.get(img.id));
+  lazy.set(box, () => loadThumb(img).then(put, fail));
+  seen.observe(box);
+}
+
+// ----- 용량 -----
+const mb = (b) => (b < 1024 * 1024 ? `${Math.max(b ? 1 : 0, Math.round(b / 1024))}KB` : `${(b / 1048576).toFixed(b < 1e7 ? 1 : 0)}MB`);
+const usedBytes = () => { let t = 0; if (files) for (const f of files.values()) t += f.size; return t; };
+const limitBytes = () => conf.limit * 1048576;
+async function treeOf(ref) {
+  const t = await gh(`${DATA}/git/trees/${ref}?recursive=1`);
+  if (t.truncated) throw new Error('tree truncated'); // 일부만 보고 지우면 안 됨
+  return t.tree.filter((e) => e.type === 'blob');
+}
+async function loadFiles() {
+  const repo = await gh(DATA);
+  const none = (e) => { if (e.status === 404 || e.status === 409) return []; throw e; };
+  const [old, now_] = await Promise.all([treeOf(repo.default_branch).catch(none), treeOf(IMG_BRANCH).catch(none)]);
+  const next = new Map();
+  for (const [list, b] of [[old, 0], [now_, 1]]) for (const e of list) {
+    const m = e.path.match(/^img\/(\w+)\.bin$/);
+    if (m) next.set(m[1], { size: e.size || 0, sha: e.sha, b });
+  }
+  files = next; repoKB = repo.size || 0;
+  showUsage();
+}
+function showUsage() {
+  const k = usedBytes() / limitBytes();
+  $('photosBtn').textContent = files && k >= WARN_AT ? `⚠ 사진 ${Math.floor(k * 100)}%` : '🖼 사진 정리';
+}
+function warnUsage() {
+  const k = usedBytes() / limitBytes();
+  if (k >= WARN_AT) toast(k >= 1 ? '사진 한도가 다 찼어요.' : `사진 한도의 ${Math.floor(k * 100)}%를 썼어요.`, '정리하기', () => openPhotos());
+  else if (repoKB / 1024 >= REPO_WARN_MB) toast('보관함 전체가 1GB에 가까워요.', '정리하기', () => openPhotos());
+}
+/** 브랜치를 기록 없는 커밋 하나로 다시 만들기 (drop 에 든 사진은 빼고) */
+async function rewrite(branch, drop) {
+  for (let i = 0; i < 4; i++) {
+    const head = (await gh(`${DATA}/git/ref/heads/${branch}`)).object.sha;
+    const keep = (await treeOf(head)).filter((e) => !drop.has(e.path)).map(({ path, mode, type, sha }) => ({ path, mode, type, sha }));
+    if (!keep.length) keep.push({ path: 'README.md', mode: '100644', type: 'blob', content: 'ememogoong\n' });
+    const tree = await post(`${DATA}/git/trees`, { tree: keep });
+    const commit = await post(`${DATA}/git/commits`, { message: 'ememogoong', tree: tree.sha, parents: [] });
+    // 그 사이 다른 기기가 올렸으면 처음부터 다시
+    if ((await gh(`${DATA}/git/ref/heads/${branch}`)).object.sha !== head) continue;
+    await gh(`${DATA}/git/refs/heads/${branch}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha, force: true }) });
+    return;
+  }
+  throw new Error('busy');
+}
+const post = (path, body) => gh(path, { method: 'POST', body: JSON.stringify(body) });
+async function makeImageBranch() {
+  const tree = await post(`${DATA}/git/trees`, { tree: [{ path: 'README.md', mode: '100644', type: 'blob', content: 'ememogoong\n' }] });
+  const commit = await post(`${DATA}/git/commits`, { message: 'ememogoong', tree: tree.sha, parents: [] });
+  try { await post(`${DATA}/git/refs`, { ref: `refs/heads/${IMG_BRANCH}`, sha: commit.sha }); }
+  catch (e) { if (e.status !== 422) throw e; } // 다른 기기가 먼저 만듦
+}
+
 /** 줄이고 다시 그리기 (위치정보 같은 사진 속 정보도 같이 지워짐) */
 async function shrink(file) {
   const src = URL.createObjectURL(file);
@@ -800,18 +1070,21 @@ async function addImages(files) {
   if (view === 'trash' || cur()?.deletedAt) { toast('휴지통에서는 사진을 넣을 수 없어요.'); return; }
   if (!cur()) newNote();
   const noteId = current;
-  let bad = 0;
+  if (!files) await loadFiles().catch(() => {});
+  let bad = 0, over = 0;
   for (const f of pics) {
     try {
       const { blob, type, w, h } = await shrink(f);
+      if (usedBytes() + uploads.reduce((t, u) => t + u.blob.size, 0) + blob.size > limitBytes()) { over++; continue; }
       const id = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, '0')).join('');
-      const up = { id, noteId, blob, url: URL.createObjectURL(blob), meta: { id, type, w, h }, failed: false };
+      const up = { id, noteId, blob, url: URL.createObjectURL(blob), meta: { id, type, w, h, b: 1, at: now() }, failed: false };
       uploads.push(up);
       renderGallery();
       upload(up);
     } catch { bad++; }
   }
-  if (bad) toast(`사진 ${bad}장은 열 수 없는 형식이에요. JPG나 PNG로 바꿔서 넣어 주세요.`);
+  if (over) toast(`한도가 차서 사진 ${over}장을 넣지 못했어요.`, '정리하기', () => openPhotos());
+  else if (bad) toast(`사진 ${bad}장은 열 수 없는 형식이에요. JPG나 PNG로 바꿔서 넣어 주세요.`);
 }
 async function upload(up) {
   up.failed = false;
@@ -820,13 +1093,14 @@ async function upload(up) {
     const iv = crypto.getRandomValues(new Uint8Array(12));
     const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, await up.blob.arrayBuffer()));
     const buf = new Uint8Array(12 + ct.length); buf.set(iv); buf.set(ct, 12);
-    const body = JSON.stringify({ message: 'ememogoong', content: b64(buf) });
+    const body = JSON.stringify({ message: 'ememogoong', content: b64(buf), branch: IMG_BRANCH });
     await queued(async () => {
       if (!uploads.includes(up)) return; // 기다리는 동안 취소함
       for (let i = 0; ; i++) {
-        try { await gh(imgPath(up.id), { method: 'PUT', body }); return; }
+        try { up.sha = (await gh(imgPath(up.id), { method: 'PUT', body })).content.sha; return; }
         catch (e) {
-          if (e.status === 422) { await gh(imgPath(up.id)); return; } // 응답만 끊겼고 이미 올라가 있음
+          if (e.status === 404 && i < 3) { await makeImageBranch(); continue; }
+          if (e.status === 422) { up.sha = (await gh(`${imgPath(up.id)}?ref=${IMG_BRANCH}`)).sha; return; } // 응답만 끊겼고 이미 올라가 있음
           if (e.status !== 409 || i >= 3) throw e;
           await new Promise((ok) => setTimeout(ok, 400 * (i + 1)));
         }
@@ -834,7 +1108,11 @@ async function upload(up) {
     });
     if (!uploads.includes(up)) return;
     uploads = uploads.filter((u) => u !== up);
-    imgCache.set(up.id, Promise.resolve(up.url));
+    imgCache.set(up.id, Promise.resolve(up.url)); imgType.set(up.id, up.meta.type);
+    const before = usedBytes() / limitBytes();
+    files?.set(up.id, { size: up.blob.size + 28, sha: up.sha, b: 1 });
+    showUsage();
+    if (before < WARN_AT) warnUsage();
     const n = byId(up.noteId);
     if (n) { n.images = [...imagesOf(n), up.meta]; n.updatedAt = now(); touch(); renderListSoon(); if (n.id === current) showMeta(n); }
   } catch { up.failed = true; toast('사진을 올리지 못했어요. 사진을 누르면 다시 올려요.'); }
@@ -842,13 +1120,15 @@ async function upload(up) {
 }
 function fillPic(box, img) {
   box.textContent = '…';
-  loadImage(img).then((url) => { const im = document.createElement('img'); im.src = url; im.alt = '메모 사진'; box.replaceChildren(im); }, () => { box.textContent = '못 불러옴 · 다시'; box.dataset.err = '1'; });
+  lazyThumb(box, img, (e) => { box.textContent = e?.status === 404 ? '지워진 사진' : '못 불러옴 · 다시'; box.dataset.err = '1'; });
 }
 function renderGallery() {
   const n = cur(), el = $('gallery');
   const imgs = n ? imagesOf(n) : [], ups = uploads.filter((u) => u.noteId === current);
   el.replaceChildren();
   el.hidden = !imgs.length && !ups.length;
+  $('galHead').hidden = !imgs.length || Boolean(n.deletedAt);
+  $('galCount').textContent = `사진 ${imgs.length}장`;
   const tile = (cls) => {
     const d = document.createElement('div'); d.className = `shot ${cls}`;
     const b = document.createElement('button'); b.className = 'pic'; d.append(b); el.append(d);
@@ -859,7 +1139,7 @@ function renderGallery() {
     const [d, b] = tile('');
     b.setAttribute('aria-label', `사진 ${i + 1} 크게 보기`);
     fillPic(b, img);
-    b.addEventListener('click', () => { if (b.dataset.err) { delete b.dataset.err; fillPic(b, img); } else openViewer(i); });
+    b.addEventListener('click', () => { if (b.dataset.err) { delete b.dataset.err; fillPic(b, img); } else openViewer(imagesOf(cur() || {}), i, fileName(n)); });
     if (!n.deletedAt) cross(d, '사진 빼기', () => removeImage(n.id, img.id));
   });
   for (const u of ups) {
@@ -885,7 +1165,7 @@ function removeImage(noteId, imgId) {
 $('imgBtn').addEventListener('click', () => $('imgFile').click());
 $('imgFile').addEventListener('change', () => { const f = [...$('imgFile').files]; $('imgFile').value = ''; if (f.length) addImages(f); });
 document.addEventListener('paste', (e) => {
-  if ($('app').hidden || !$('histModal').hidden || !$('viewer').hidden) return;
+  if ($('app').hidden || !$('histModal').hidden || !$('photosModal').hidden || !$('viewer').hidden) return;
   const files = [...(e.clipboardData?.files || [])].filter((f) => f.type.startsWith('image/'));
   if (!files.length || e.clipboardData.getData('text/plain')) return; // 글이 같이 있으면 (엑셀·워드) 글을 붙여넣음
   e.preventDefault(); addImages(files);
@@ -896,30 +1176,136 @@ document.addEventListener('dragleave', (e) => { if (!e.relatedTarget) document.q
 document.addEventListener('drop', (e) => {
   if (!hasFiles(e)) return;
   e.preventDefault(); document.querySelector('.main').classList.remove('drop');
-  if (!$('app').hidden && $('histModal').hidden && $('viewer').hidden) addImages(e.dataTransfer.files);
+  if (!$('app').hidden && $('histModal').hidden && $('photosModal').hidden && $('viewer').hidden) addImages(e.dataTransfer.files);
 });
 
 // ----- 크게 보기 -----
-let viewAt = 0;
-function openViewer(i) {
-  const n = cur(), imgs = n ? imagesOf(n) : []; if (!imgs.length) return;
-  viewAt = (i + imgs.length) % imgs.length;
+let viewAt = 0, viewList = [], viewName = '';
+function openViewer(list, i, name) {
+  if (!list.length) return;
+  viewList = list; viewName = name;
+  viewAt = (i + list.length) % list.length;
   $('viewer').hidden = false;
-  $('viewCount').textContent = `${viewAt + 1} / ${imgs.length}`;
-  $('viewPrev').hidden = $('viewNext').hidden = imgs.length < 2;
-  const box = $('viewPic'), img = imgs[viewAt];
+  $('viewCount').textContent = `${viewAt + 1} / ${list.length}`;
+  $('viewPrev').hidden = $('viewNext').hidden = list.length < 2;
+  const box = $('viewPic'), img = list[viewAt];
   box.textContent = '불러오는 중…';
-  const still = () => !$('viewer').hidden && imagesOf(cur() || {})[viewAt]?.id === img.id;
+  const still = () => !$('viewer').hidden && viewList[viewAt] === img;
   loadImage(img).then((url) => { if (!still()) return; const im = document.createElement('img'); im.src = url; im.alt = '메모 사진'; box.replaceChildren(im); }, () => { if (still()) box.textContent = '사진을 불러오지 못했어요.'; });
 }
+const stepViewer = (d) => openViewer(viewList, viewAt + d, viewName);
 function closeViewer() { $('viewer').hidden = true; $('viewPic').replaceChildren(); }
-$('viewPrev').addEventListener('click', () => openViewer(viewAt - 1));
-$('viewNext').addEventListener('click', () => openViewer(viewAt + 1));
+$('viewPrev').addEventListener('click', () => stepViewer(-1));
+$('viewNext').addEventListener('click', () => stepViewer(1));
 $('viewClose').addEventListener('click', closeViewer);
 $('viewPic').addEventListener('click', (e) => { if (e.target === $('viewPic')) closeViewer(); });
 $('viewSave').addEventListener('click', async () => {
-  const n = cur(), img = n && imagesOf(n)[viewAt]; if (!img) return;
-  try { download(await loadImage(img), `${fileName(n)}-${viewAt + 1}.${img.type.split('/')[1].replace('jpeg', 'jpg')}`); } catch { toast('사진을 불러오지 못했어요.'); }
+  const img = viewList[viewAt], at = viewAt; if (!img) return;
+  try { const url = await loadImage(img); download(url, `${viewName}-${at + 1}.${imgType.get(img.id).split('/')[1].replace('jpeg', 'jpg')}`); } catch { toast('사진을 불러오지 못했어요.'); }
+});
+
+// ===== 사진 정리 =====
+let tab = 'all', tabNote = null, photoBusy = false;
+const photoPicks = new Set();
+/** 보관함의 사진 + 어느 메모에서 쓰는지 */
+function photoList() {
+  const use = new Map();
+  for (const n of notes) for (const i of imagesOf(n)) { if (!use.has(i.id)) use.set(i.id, { at: i.at || n.createdAt, notes: [] }); use.get(i.id).notes.push(n); }
+  let list = [...(files || [])].map(([id, f]) => ({ id, b: f.b, size: f.size, at: use.get(id)?.at || 0, notes: use.get(id)?.notes || [] }));
+  if (tab === 'unused') list = list.filter((x) => !x.notes.length);
+  if (tab === 'note') list = list.filter((x) => x.notes.some((n) => n.id === tabNote));
+  return list.sort((a, b) => ($('photoSort').value === 'big' ? b.size - a.size : b.at - a.at));
+}
+async function openPhotos(noteId) {
+  tabNote = noteId || null; tab = noteId ? 'note' : 'all';
+  photoPicks.clear(); closeMenu(); closeViewer();
+  $('photosModal').hidden = false;
+  renderPhotos();
+  try { await loadFiles(); } catch { toast('사진 목록을 불러오지 못했어요.'); }
+  renderPhotos();
+}
+function renderPhotos() {
+  if ($('photosModal').hidden) return;
+  const used = usedBytes(), k = used / limitBytes(), total = files ? files.size : 0;
+  $('useText').textContent = files ? `${mb(used)} / ${conf.limit}MB · 사진 ${total}장` : '불러오는 중…';
+  $('meter').className = 'meter' + (k >= 1 ? ' full' : k >= WARN_AT ? ' warn' : '');
+  $('meter').firstElementChild.style.width = `${Math.min(100, k * 100)}%`;
+  $('useNote').textContent = (total && used ? `보통 사진으로 앞으로 약 ${Math.max(0, Math.floor((limitBytes() - used) / Math.max(used / total, 200 * 1024))).toLocaleString()}장 더 넣을 수 있어요. ` : '') + `글 히스토리까지 보관함 전체는 ${mb(repoKB * 1024)}예요. (GitHub 집계라 늦게 바뀌어요)`;
+  $('limitSel').value = String(conf.limit);
+  const keepTab = tab; tab = 'unused'; const unused = photoList().length; tab = keepTab;
+  for (const b of document.querySelectorAll('[data-tab]')) {
+    b.classList.toggle('on', b.dataset.tab === tab);
+    if (b.dataset.tab === 'note') b.hidden = !tabNote;
+    if (b.dataset.tab === 'unused') b.textContent = `안 쓰는 사진 ${unused}`;
+  }
+  const list = photoList(), box = $('shots'), top = box.scrollTop;
+  const shown = new Set(list.map((x) => x.id));
+  for (const id of photoPicks) if (!shown.has(id)) photoPicks.delete(id);
+  box.replaceChildren();
+  if (files && !list.length) box.append(make('div', 'empty', tab === 'unused' ? '안 쓰는 사진이 없어요.' : '사진이 없어요.'));
+  list.forEach((x, i) => {
+    const on = photoPicks.has(x.id);
+    const d = make('div', 'shot' + (on ? ' on' : ''));
+    const b = make('button', 'pic', '…'); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', `사진 ${i + 1} 선택`);
+    lazyThumb(b, x, () => { b.textContent = '못 불러옴'; });
+    b.addEventListener('click', () => { if (photoBusy) return; if (!photoPicks.delete(x.id)) photoPicks.add(x.id); renderPhotos(); });
+    const z = make('button', 'zoom', '크게'); z.addEventListener('click', () => openViewer(list, i, '사진'));
+    const cap = make('div', 'cap');
+    cap.append(make('b', '', x.notes.length ? titleOf(x.notes[0]) + (x.notes.length > 1 ? ` 외 ${x.notes.length - 1}` : '') : '안 쓰는 사진'), make('span', '', mb(x.size) + (x.notes.length && x.notes.every((n) => n.deletedAt) ? ' · 휴지통' : '')));
+    d.append(b, make('i', 'tick' + (on ? ' on' : ''), on ? '✓' : ''), z, cap);
+    box.append(d);
+  });
+  box.scrollTop = top;
+  const size = list.reduce((t, x) => t + (photoPicks.has(x.id) ? x.size : 0), 0);
+  $('photoCount').textContent = photoBusy ? '정리하는 중…' : photoPicks.size ? `${photoPicks.size}장 · ${mb(size)}` : '';
+  $('photoAll').textContent = list.length && photoPicks.size === list.length ? '선택 풀기' : '전체 선택';
+  $('photoAll').disabled = photoBusy || !list.length;
+  $('photoDel').disabled = photoBusy || !photoPicks.size;
+  $('squashBtn').disabled = photoBusy;
+}
+async function deletePhotos() {
+  const ids = [...photoPicks], byKey = new Map(photoList().map((x) => [x.id, x]));
+  const inUse = ids.filter((id) => byKey.get(id)?.notes.length).length;
+  if (!ids.length || !confirm(`사진 ${ids.length}장을 완전히 지울까요?${inUse ? `\n그중 ${inUse}장은 메모에서 쓰고 있어요. 메모에서도 빠져요. (글은 그대로)` : ''}\n되돌릴 수 없어요.`)) return;
+  photoBusy = true; renderPhotos();
+  try {
+    // 다른 기기에서 그 사이 쓰기 시작한 사진은 지우지 않게 최신 메모로 다시 확인
+    notes = merge(await loadNotes(), notes);
+    const used = new Set(notes.flatMap((n) => imagesOf(n).map((i) => i.id)));
+    const go = ids.filter((id) => files.has(id) && (byKey.get(id)?.notes.length || !used.has(id)));
+    const fresh = go.filter((id) => files.get(id).b), old = go.filter((id) => !files.get(id).b);
+    const drop = (list) => {
+      const set = new Set(list);
+      for (const id of list) {
+        files.delete(id); imgCache.delete(id); thumbs.delete(id);
+        caches.open(IMG_CACHE).then((c) => c.delete(`https://cache.invalid/${id}`)).catch(() => {});
+      }
+      for (const n of notes) if (imagesOf(n).some((i) => set.has(i.id))) { n.images = n.images.filter((i) => !set.has(i.id)); changeMeta(n); }
+    };
+    if (fresh.length) { await queued(() => rewrite(IMG_BRANCH, new Set(fresh.map((id) => `${IMG_DIR}/${id}.bin`)))); drop(fresh); }
+    for (const id of old) { await queued(() => gh(imgPath(id), { method: 'DELETE', body: JSON.stringify({ message: 'ememogoong', sha: files.get(id).sha }) })); drop([id]); }
+    photoPicks.clear();
+    toast(`사진 ${go.length}장을 지웠어요.` + (go.length < ids.length ? ` (${ids.length - go.length}장은 다른 기기에서 쓰고 있어서 남겼어요)` : ''));
+  } catch { toast('다 지우지 못했어요. 남은 사진은 그대로 있어요.'); }
+  photoBusy = false;
+  showUsage(); renderPhotos(); renderGallery(); renderList();
+}
+$('photosBtn').addEventListener('click', () => openPhotos());
+$('galPick').addEventListener('click', () => openPhotos(current));
+const closePhotos = () => { if (!photoBusy) $('photosModal').hidden = true; };
+$('photosClose').addEventListener('click', closePhotos);
+$('photosModal').addEventListener('click', (e) => { if (e.target === $('photosModal')) closePhotos(); });
+for (const b of document.querySelectorAll('[data-tab]')) b.addEventListener('click', () => { if (photoBusy) return; tab = b.dataset.tab; photoPicks.clear(); renderPhotos(); });
+$('photoSort').addEventListener('change', renderPhotos);
+$('photoAll').addEventListener('click', () => { const l = photoList(), full = photoPicks.size === l.length; photoPicks.clear(); if (!full) for (const x of l) photoPicks.add(x.id); renderPhotos(); });
+$('photoDel').addEventListener('click', deletePhotos);
+$('limitSel').addEventListener('change', () => { conf = { limit: Number($('limitSel').value), at: now() }; touch(); showUsage(); renderPhotos(); });
+$('squashBtn').addEventListener('click', async () => {
+  if (!confirm('모든 메모의 히스토리를 비울까요?\n지금 메모와 사진은 그대로지만, 예전 내용으로는 되돌릴 수 없어요.')) return;
+  photoBusy = true; renderPhotos();
+  try { const repo = await gh(DATA); await queued(() => rewrite(repo.default_branch, new Set())); toast('글 히스토리를 비웠어요.'); }
+  catch { toast('비우지 못했어요. 메모는 그대로 있어요.'); }
+  photoBusy = false; renderPhotos();
 });
 
 // ===== 편집 =====
@@ -984,15 +1370,18 @@ $('refreshBtn').addEventListener('click', async () => {
   try { notes = merge(await loadNotes(), notes); renderList(); if (current) select(current); toast('최신으로 불러왔어요.'); }
   catch { toast('불러오지 못했어요.'); }
 });
-$('lockBtn').addEventListener('click', async () => { await save(); try { localStorage.removeItem(KEY_STORE); } catch {} location.reload(); });
+$('app').addEventListener('click', (e) => { if (e.target === $('app') && layout === 'cards' && current) $('backBtn').click(); });
+$('lockBtn').addEventListener('click', async () => { await save(); try { await caches.delete(IMG_CACHE); } catch {} try { localStorage.removeItem(KEY_STORE); } catch {} location.reload(); });
 document.addEventListener('keydown', (e) => {
   if (!$('viewer').hidden) {
     if (e.key === 'Escape') closeViewer();
-    if (e.key === 'ArrowLeft') openViewer(viewAt - 1);
-    if (e.key === 'ArrowRight') openViewer(viewAt + 1);
+    if (e.key === 'ArrowLeft') stepViewer(-1);
+    if (e.key === 'ArrowRight') stepViewer(1);
   } else if (e.key === 'Escape') {
     if (!$('menu').hidden) closeMenu();
+    else if (!$('photosModal').hidden) closePhotos();
     else if (!$('histModal').hidden) $('histModal').hidden = true;
+    else if (layout === 'cards' && current && !e.isComposing) $('backBtn').click();
     else if (picking) setPicking(false);
   }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save(); }
@@ -1066,7 +1455,8 @@ async function unlockWith(k) {
   notes = await loadNotes();
   purgeOld();
   $('lock').hidden = true; $('setup').hidden = true; $('app').hidden = false;
-  select(null);
+  applyLayout(); select(null);
+  loadFiles().then(warnUsage, () => {});
 }
 $('lockForm').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -1099,7 +1489,7 @@ $('setupForm').addEventListener('submit', async (e) => {
     notes = await loadNotes();
     if (!dataSha) { dirty = true; await save(); }
     try { localStorage.setItem(KEY_STORE, b64(await crypto.subtle.exportKey('raw', k))); } catch {}
-    $('setup').hidden = true; $('app').hidden = false; select(null);
+    $('setup').hidden = true; $('app').hidden = false; applyLayout(); select(null);
     toast('설정 끝! 이제 어디서든 비번으로 열려요.');
   } catch (e2) {
     token = null;
